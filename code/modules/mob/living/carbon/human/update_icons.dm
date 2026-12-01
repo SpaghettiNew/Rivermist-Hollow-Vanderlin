@@ -2006,7 +2006,7 @@ generate/load female uniform sprites matching all previously decided variables
 			var/lipstick_key = get_lipstick_organ_key(organ)
 			if(lipstick_key)
 				. += lipstick_key
-			if(underwear?.hides_organ_slot(organ.slot))
+			if(underwear_hides_organ_sprite(organ.slot))
 				. += "underwear_hidden"
 
 	if(HAS_TRAIT(src, TRAIT_HUSK))

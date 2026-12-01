@@ -72,6 +72,15 @@
 			return key
 	return null
 
+/// Underwear coverage takes precedence over an organ's show-through-clothes setting.
+/mob/living/carbon/proc/underwear_hides_organ_sprite(slot)
+	if(underwear?.hides_organ_slot(slot))
+		return TRUE
+	switch(slot)
+		if(ORGAN_SLOT_PENIS, ORGAN_SLOT_TESTICLES, ORGAN_SLOT_VAGINA)
+			return ((underwear?.flags_inv | undershirt?.flags_inv) & HIDECROTCH) != 0
+	return FALSE
+
 /proc/is_human_part_visible(mob/living/carbon/C, flags_inv) // tee-hee, I'm not a human at all!
 	if(!istype(C))
 		return TRUE
